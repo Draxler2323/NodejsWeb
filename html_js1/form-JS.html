@@ -1,0 +1,124 @@
+<html>
+    <head>
+        <title>form-JS</title>
+    </head>
+    <body>
+        <div>
+            <form action="" method="POST">
+                <table>
+                    <tr>
+                        <td>
+                            <label>Nom :</label>
+                        </td>
+                        <td>
+                            <input type="text" name="nom" id="nom">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label>prenom :</label>
+                        </td>
+                        <td>
+                            <input type="text" name="prenom" id="prenom">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="salaire">Salaire</label>
+                        </td>
+                        <td>
+                            <input type="text" name="salaire" id="salaire">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="prime">Prime</label>
+                        </td>
+                        <td>
+                            <input type="text" name="prime" id="prime">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="grade">Grade</label>
+                        </td>
+                        <td>
+                            <select name="grade" id="grade">
+                                <option value="DG">DG</option>
+                                <option value="TEC">TEC</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td>
+                            <input type="button" value="soumettre" onclick="affiche()" id="btn">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        <div>
+            <h1>Identification</h1>
+            <p id="r_nom">Nom :</p>
+            <p id="r_prenom">Prenom :</p>
+            <p id="r_salaire">Son salaire</p>
+            <p id="r_prime">Prime du salarie</p>
+            <p id="r_grade">Grade</p>
+            <p id="r_total">Total</p>
+        </div>
+    </body>
+</html>
+<script>
+    //declaration1
+    //evenement de clic 
+    //fonction fleche
+    const affiche=()=>{
+        //var nom=v_nom (prmier nom)
+        var v_nom=document.getElementById('nom').value
+        console.log(v_nom);
+        //affiche le resultat nom
+        //dans le <p id="r_nom"
+        document.getElementById('r_nom').innerHTML="Nom :"+v_nom
+        //var nom (deuxieme nom)
+        var v_prenom=document.getElementById('prenom').value
+        console.log(v_prenom)
+        //affiche le resultat prenom
+        //dans la <p id="v_prenom"
+        document.getElementById('r_prenom').innerHTML="Prenom :"+v_prenom
+        //calcul sal+prime..................//
+        var sal=document.getElementById('salaire').value
+        document.getElementById('r_salaire').innerHTML='Salaire :'+sal
+        var prim=document.getElementById('prime').value
+        document.getElementById('r_prime').innerHTML='Prime :'+prim
+        var grd=document.getElementById('grade').value
+        document.getElementById('r_grade').innerHTML='Grade'+grd
+        //total
+        // structure conditionnelle
+        if (grd=="DG") {
+            const montant=50           
+            let t=Totale(sal,prim)+montant
+            console.log(t)
+            document.getElementById('r_total').innerHTML='Total :'+t
+            
+        }
+        else if (grd=="TEC") {
+            const montant=10
+            let t=Totale(sal,prim)+montant
+            console.log(t)
+            document.getElementById('r_total').innerHTML='Total :'+t
+        }
+        
+
+    }
+
+    //foction parametree
+    function Totale(sal,prim){
+        var s=parseInt(sal)+parseInt(prim)
+        return s
+    }
+ 
+    
+    
+     
+</script>

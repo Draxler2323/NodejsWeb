@@ -1,0 +1,65 @@
+<html>
+    <head>
+        <title>JS</title>
+    </head>
+    <body>
+        <div>
+            <h1>JavaScript</h1>
+            <p id="nom1">Nom 1</p>
+            <p id="nom2">Nom 2</p>
+            <p id="a">A</p>
+            <p id="b">B</p>
+            <p id="c">C</p>
+            <p id="somme">Total</p>
+            <p id="soustr">Total</p>
+            <p id="montant">Montant</p>
+            <p id="prime">Prime</p>
+            <p id="total">Total</p>
+        </div>
+    </body>
+</html>
+<script>
+    //declaration 
+    const nom1="AZED"
+    document.getElementById("nom1").innerHTML="mon nom est"+nom1 
+    const nom2="CLAUDE B"
+    document.getElementById("nom2").innerHTML="Mon nom aussi est"+nom2 
+    
+    console.log('mon nom est'+nom1)
+    console.log('Mon nom aussi est'+nom2)
+    //Addition
+    const a=20
+    document.getElementById('a').innerHTML="A="+a
+    const b=4
+    document.getElementById('b').innerHTML="B="+b
+    const c=6
+    document.getElementById('c').innerHTML="C="+c 
+    console.log('C='+c)
+    console.log('A='+a)
+    console.log('B='+b)
+    const somme=a+b*c
+    console.log('la somme='+somme)
+    document.getElementById('somme').innerHTML="la somme="+somme
+     
+    //Soustraction
+    const soustr=a-b
+    console.log('Soustraction='+soustr)
+    document.getElementById('soustr').innerHTML="Soustraction="+soustr
+    
+    //multiplication
+    const multipl=a*b-c
+    console.info('Multiplication='+multipl)
+    //division
+    const division=a/b
+    console.log('Division='+division)
+    // avec variable soit let c'est la meme chose
+    var montant=1000
+    document.getElementById('montant').innerHTML="montant="+montant
+    console.info("Montant="+montant)
+    var prime=800
+    document.getElementById('prime').innerHTML="prime="+prime
+    console.info("Prime="+prime)
+    var total=montant+prime-300
+    console.info("Total="+total)
+    document.getElementById('total').innerHTML="total="+total
+</script>

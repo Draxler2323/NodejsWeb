@@ -1,0 +1,244 @@
+<html>
+    <head>
+        <title>form-vote</title>
+        <meta charset="utf-8">
+        <style>
+            .divcontenu{
+                /* background-color: yellow; */
+                color: black;
+                padding-left: 20px;
+               height: 1200px;
+               /*margin-left: px;*/
+            }
+            #tab1{
+                border: solid 0px;
+            }
+            #divleft{
+                float: left;
+                background-color: red;
+                /* color: white; */
+            }
+            #divright{
+                float: right;
+                background-color: blue;
+                /* color: white; */
+            }
+            #tablr{
+                border-collapse: collapse;
+                color: white;
+              
+            }
+            
+            #tablr th, td{
+                border: solid 1px ;
+            }
+  
+        </style>
+    </head>
+    <body>
+        <div class="divcontenu">
+            <form action="">
+                <ol>
+                    <li>
+                        <h1>Identification</h1>
+                    </li>
+                     
+                    <label for="nom">Nom candidat</label>
+                    <br/>
+                    <input type="text" name="nom" required>
+                    <br/>
+                    <label for="prenom">Prenom</label> 
+                    <br/>
+
+                    <input type="text" name="prenom" required>
+                    <br/>
+
+                    <label for="age">Age</label>
+                    <br/>
+
+                    <input type="text" name="age" required>
+                    <br/>
+
+                    <label for="adresse">Adresse</label>
+                    <br/>
+
+                    <input type="text" name="adresse" required>
+                    <br/>
+
+                    <label for="telephone">Telephone</label>
+                    <br/>
+
+                    <input type="text" name="telephone" required>
+                    <br/>
+
+                    <label for="province">Province</label>
+                    <br/>
+
+                    <input type="text" name="pronvince" required>
+                    <br/>
+
+                    <label for="date_nais">date de naiss</label>
+                    <br/>
+
+                    <input type="date" name="date_nais" id="date_nais" required>
+                    <br/>
+
+                    <label for="père">Père</label>
+                    <br/>
+
+                    <input type="text" name="père" value="pere inconnu" required>
+                    <br/>
+
+                    <label for="sexe">Genre :</label>
+                    <label for="sexem"><input type="radio" name="sexe" id="sexem" value="M" required>Masculin</label>
+                    <label for="sexef"><input type="radio" name="sexe" id="sexef" value="F" required>Feminin</label>
+                    <br/>
+
+                    <label for="consulte">consultation</label>
+                   <label for="consulte1"><input type="radio" name="consulte" id="consulte1" value="
+                    Generaliste">Generaliste</label>
+                    <label for="consulte2"><input type="radio" name="consulte" id="consulte2" value="
+                    Dentiste">Dentiste</label>
+                    <br/>
+
+                    <label for="examen">Examen bio :</label>
+                    <label for="examen1"><input type="checkbox" name="examen" id="examen1" value="GE">GE</label>
+                    <label for="examen2"><input type="checkbox" name="examen" id="examen2" value="CI">CI</label>
+                    <label for="examen3"><input type="checkbox" name="examen" id="examen3" value="KE">KE</label>
+                    <label for="examen4"><input type="checkbox" name="examen" id="examen4" value="OL">OL</label>
+                    <br/>
+
+                    <label for="resultat">Resultat</label>
+                    <br/>
+
+                    <textarea name="resultat" id="resultat" cols="20" rows="5"></textarea>
+                    <br/>
+
+                    <label for="bureau vote">bureau</label>
+                    <br/>
+
+                    <select name="bureau" id="bureau">
+                    <option value="maniema1">maniema1</option>
+                    <option value="katanga2">katanga2</option>
+                    <option value="kivu2">kivu2</option>
+                    <option value="lomami">lomami</option>
+                    <option value="kibombo1">kibombo1</option>
+                    </select>
+                    <br/>
+                    <br/>
+
+                    <input type="submit" value="Envoyer">
+            </form>
+            <li>
+                        <h2>Liste des candidats</h1>
+                    </li>
+                    <ol>
+                        <li>azed pro</li>
+                        <li>julian draxler</li>
+                        <li>exil</li>
+                        <li>prosper</li>
+                        <li>aboubakar</li>
+                        <li>oumar</li>
+                    </ol>
+                    <li>
+                        <h2>responsable du lieu de vote</h1>
+                    </li>
+                    <ol>
+                        <li>soudais</li>
+                        <li>hafiz</li>
+                        <li>youssouph</li>
+                        <li>fatouma</li>
+                    </ol>
+                    <li>
+                        <h2>resultas des votes selon les provinces</h2>
+                    </li>
+                   
+                        <div id="divleft">
+                            <table id="tablr">
+                                <tr>
+                                    <th>N°</th>
+                                    <th>candidats</th>
+                                    <th>sud kivu</th>
+                                    <th>nord kivu</th>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>amuri salumu</td>
+                                    <td>87%</td>
+                                    <td>80%</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Prosper amisi</td>
+                                    <td>70%</td>
+                                    <td>50%</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>salumu bin salumu</td>
+                                    <td>90%</td>
+                                    <td>60%</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>morisho salumu</td>
+                                    <td>77%</td>
+                                    <td>70%</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>julian draxler</td>
+                                    <td>92%</td>
+                                    <td>89%</td>
+                                </tr>
+                            </table>
+                        </div>
+                    
+                        <div id="divright">
+                            <table id="tablr">
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>candidats</th>
+                                        <th>maniema</th>
+                                        <th>katanga</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>amiri</td>
+                                        <td>77%</td>
+                                        <td>50%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Pro pro</td>
+                                        <td>70%</td>
+                                        <td>40%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>salumu</td>
+                                        <td>10%</td>
+                                        <td>60%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>oumar</td>
+                                        <td>37%</td>
+                                        <td>10%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>julian alvarez</td>
+                                        <td>23%</td>
+                                        <td>39%</td>
+                                    </tr>
+                            </table>
+                        </div>
+                  
+    
+                </ol>
+           
+        </div>
+         
+    </body>
+</html>

@@ -1,0 +1,140 @@
+<html>
+    <head>
+        <title>form etud</title>
+        <style>
+            .divcontenu{
+                background-color: blue;
+                color: white;
+                height: 200%;
+            }
+            #divleft{
+                float: left;
+                background-color: red;
+            }
+            #divright{
+                float: right;
+                background-color: black;
+                margin-right: 300px;
+            }
+            #tablr{
+                border-collapse: collapse;
+                color: white;
+            }
+            #tablr th, td{
+                border: solid 1px;
+            }
+             
+        </style>
+    </head>
+    <body>
+        <div class="divcontenu">
+                    <form action="">
+                        <h1 style="text-decoration:  underline;">Formulaire d'inscription</h1>
+                    <ol>
+                        <li>Etudiant</li>
+                        <table>
+                            <tr>
+                                <td>
+                                    <label for="nom">Nom Etudiant</label>
+                                </td>
+                                <td>
+                                    <input type="text" name="nom">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label for="Prenom">Prenom Etudiant</label>
+                                </td>
+                                <td>
+                                    <input type="text" name="Prenom">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label for="Age">Age</label>
+                                </td>
+                                <td>
+                                    <input type="text" name="Age">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label for="Nationalité">Nationalité</label>
+                                </td>
+                                <td>
+                                    <input type="text" name="Nationalité">
+                                </td>
+                            </tr>          
+                        </table>
+                        
+                            <li>Parent</li>
+                            <table>
+                                <tr>
+                                    <td>
+                                        <label for="Père">Père</label>
+                                    </td>
+                                    <td>
+                                        <input type="text" name="Père">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="Mère">Mère</label>
+                                    </td>
+                                    <td>
+                                        <input type="text" name="Mère">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input type="submit" value="Envoyer">  
+                                    </td>
+                                </tr>     
+                            </table>
+                          <li>les autorités</li>
+                          <div id="divleft">
+                              <table id="tablr">
+                                  <tr>
+                                      <th>N°</th>
+                                      <th>Nom</th>
+                                      <th>Fonction</th>
+                                  </tr>
+                                  <tr>
+                                      <td>1</td>
+                                      <td>azed</td>
+                                      <td>DG</td>
+                                  </tr>
+                                  <tr>
+                                      <td>2</td>
+                                      <td>draxler</td>
+                                      <td>sec</td>
+                                  </tr>
+                              </table>
+                          </div>
+                          <div id="divright">
+                              <table id="tablr">
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Nom</th>
+                                    <th>Fonction</th>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>exil</td>
+                                    <td>DGA</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>julian</td>
+                                    <td>AI</td>
+                                </tr>
+                              </table>
+                          </div>
+                        
+                    </ol>
+                    </form>
+                </div>        
+        </div>
+    </body>
+</html>

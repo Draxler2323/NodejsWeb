@@ -1,0 +1,158 @@
+<html>
+    <head>
+        <title>form-JS2</title>
+    </head>
+    <body>
+        <div>
+            <form action="" method="POST">
+                <table>
+                    <tr>
+                        <td>
+                            <label>Nom :</label>
+                        </td>
+                        <td>
+                            <input type="text" name="nom" id="nom">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label>Prenom:</label>
+                        </td>
+                        <td>
+                            <input type="text" name="prenom" id="prenom">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="salaire">Salaire</label>
+                        </td>
+                        <td>
+                            <input type="text" name="salaire" id="salaire">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="prime">Prime</label>
+                        </td>
+                        <td>
+                            <input type="text" name="prime" id="prime">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label>Grade</label>
+                        </td>
+                        <td>
+                            <select name="grade" id="grade" onchange="ch(this)">
+                                <option value="">select</option>
+                                <option value="Dr">Dr</option>
+                                <option value="Infirmier">Infirmier</option>
+                                
+                            </select>
+                        </td>
+                        <td>
+                            <p id="aff_v_grade">...</p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td>
+                            <input type="button" value="soumettre maintenant" id="btone">
+                        </td>
+                    </tr>
+
+                    
+                </table>
+            </form>
+        </div>
+        <div>
+            <h1>Identification</h1>
+            <p id="r_nom">Nom du salarie</p>
+            <p id="r_prenom">Prenom du salarie</p>
+            <p id="r_salaire">Salaire du salarie</p> 
+            <p id="r_grade">grade du salarie</p> 
+            <p id="r_prime">Prime du salarie</p>
+            <p id="r_total">Totaal du salarie</p>
+            
+        </div>
+    </body>
+</html>
+<script>
+    //declaration1
+    //evenement de clic 
+    //fonction fleche
+    const affiche=()=>{
+        //var nom=v_nom (prmier nom)
+        var v_nom=document.getElementById('nom').value;
+        console.log(v_nom);
+        //affiche le resultat nom
+        //dans le <p id="r_nom"
+        document.getElementById('r_nom').innerHTML='Nom:'+v_nom
+        //var nom (deuxieme nom)
+        var v_prenom=document.getElementById('prenom').value;
+        console.log(v_prenom)
+        var v_grade=document.getElementById('grade').value;
+        console.log(v_grade)
+        //affiche le resultat prenom
+        //dans la <p id="r_prenom">
+        document.getElementById('r_grade').innerHTML='Grade :'+v_grade
+        document.getElementById('r_prenom').innerHTML='Prenom:'+v_prenom
+        //-----------------------------
+        var sal=document.getElementById('salaire').value
+        document.getElementById('r_salaire').innerHTML='Salaire:'+sal
+        var prim=document.getElementById('prime').value
+        document.getElementById('r_prime').innerHTML='Prime:'+prim
+        var tot=Totale(sal,prim)
+        document.getElementById('r_total').innerHTML='TOTAL :'+tot
+
+        // total
+
+        //structure  conditionnelle
+
+        if (v_grade=="Dr") {
+            const montant=7000
+        let  t=Totale(sal,prim)+montant
+        document.getElementById('r_total').innerHTML='TOTAL:'+t
+        }
+        else if (v_grade=='Infirmier') {
+            
+            const montant=2000
+        let  t=Totale(sal,prim)+montant
+        
+        document.getElementById('r_total').innerHTML='TOTAL:'+t
+        }
+       
+ 
+
+    }
+    //fonction parametree
+    function Totale(sal,prim){
+        var tot=parseInt(sal)+parseInt(prim)
+        return tot  
+    }
+
+    //objet:AddEventlistener(EventType, listenerFunction)
+    var bt1=document.getElementById('btone')
+    bt1.addEventListener('click', affiche)
+
+    //on change : select grade
+
+    var ch=(event)=>{
+            if (event.value=='Dr') {
+                // alert(event.value)
+                const mon=500
+                document.getElementById('aff_v_grade').innerHTML=500
+            }
+            else if (event.value=='Infirmier') {
+                // alert(event.value)
+                const mon=10
+                // alert(mon)
+                document.getElementById('aff_v_grade').innerHTML=10
+            }
+    }
+
+
+    
+     
+</script>
