@@ -1,0 +1,44 @@
+<html>
+    <head>
+        <title>java_html</title>
+    </head>
+    <body>
+        <div>
+            <h1>Javascript</h1>
+            <p id="nom">Nom :</p>
+            <p id="prenom">Prenom :</p>
+            <p id="a">A=</p>
+            <p id="d">D=</p>
+            <p id="z">Z=</p>
+            <p id="somme">Somme :</p>
+            <p id="mult">Multip :</p>
+            <p id="div">Division :</p>
+        </div>
+    </body>
+</html>
+<script>
+
+    //declaration
+    //que mes infos s'affiche
+    //sur la page html
+    const nm='azed'
+    document.getElementById('nom').innerHTML='Nom :'+nm
+    const pre='draxler'
+    document.getElementById('prenom').innerHTML='Prenom :'+pre
+    const a=10000
+    document.getElementById('a').innerHTML='A :'+a
+    const d=23000
+    document.getElementById('d').innerHTML='D :'+d
+    const z=12000
+    document.getElementById('z').innerHTML='Z :'+z            
+    //addition
+    const som=a+d+z
+    document.getElementById('somme').innerHTML='Somme :'+som
+    //multiplication
+    const mul=a*d-z
+    document.getElementById('mult').innerHTML='Multipl :'+mul
+    //division
+    const dv=a/d+z
+    document.getElementById('div').innerHTML='Divis :'+dv
+
+</script>

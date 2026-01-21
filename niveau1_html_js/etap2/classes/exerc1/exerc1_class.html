@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>exercice 1 class</title>
+</head>
+<body>
+
+</body>
+</html>
+<script>
+	//pour les etudiants
+
+	class Etudiant{
+		constructor(nom,faculte,paie){
+			this.nom=nom;
+			this.faculte=faculte;
+			this.frais=300000;
+			this.paie=paie;
+			 
+		}
+		rest(){
+			return this.frais-this.paie	
+		}	
+	}
+
+	//declare un objet class Etudiant=etud
+	const etud=new Etudiant("Nathan","Progammation",300000)
+ let reste=0
+		if (etud.paie<etud.frais) {
+			reste=etud.rest()
+		} 
+		else if (etud.paie==etud.frais) {
+			alert('vous avez payez la totalite')
+			reste=etud.rest()
+		}
+	
+	console.log('Nom :'+etud.nom)
+	console.log('faculte :'+etud.faculte)
+	// console.log('frais :'+etud.frais)
+	console.log('paie :'+etud.paie)
+	console.log('reste :'+reste)
+</script>

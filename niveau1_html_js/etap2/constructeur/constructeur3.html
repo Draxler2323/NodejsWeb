@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>constructeur3</title>
+</head>
+<body>
+
+</body>
+</html>
+<script>
+	//constructeur avec calcul
+	//mais on utilise les elements par defaut
+
+	function Produit(titre,qte,prix){
+		this.titre=titre
+		this.qte=qte
+		this.prix=prix
+		this.total=function(){
+			return this.qte*this.prix
+		}
+	}
+	//prod1
+	const prod1=new Produit('ordinateur','250','400')
+	console.log(`Nom :${prod1.titre}`)
+	console.log(`qte :${prod1.qte}`)
+	console.log(`prix :${prod1.prix}`)
+	console.log(`prix total :${prod1.total()}`)
+
+	console.log(`--------------------------------`)
+
+	//prod2
+	const prod2=new Produit('Iphone','50','150')
+	console.log(`Nom :${prod2.titre}`)
+	console.log(`qte :${prod2.qte}`)
+	console.log(`prix :${prod2.prix}`)
+	console.log(`prix total :${prod2.total()}`)
+
+	console.log(`---------------------------------`)
+
+	//prod3
+	const prod3=new Produit('imprimante','100','200')
+	console.log(`Nom :${prod3.titre}`)
+	console.log(`qte :${prod3.qte}`)
+	console.log(`prix :${prod3.prix}`)
+	console.log(`prix total :${prod3.total()}`)
+</script>

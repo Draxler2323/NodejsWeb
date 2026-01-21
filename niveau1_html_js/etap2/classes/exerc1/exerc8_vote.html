@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Bureau de vote</title>
+</head>
+<body>
+	<div>
+		<label for="idcard">IDcard</label><br>
+		<input type="text" name="idcard" id="idcard">
+		<br>
+		<label for="nom">Nom</label><br>
+		<input type="text" name="nom" id="nom">
+		<br>
+		<label for="age">Age</label><br>
+		<input type="text" name="age" id="age">
+		<br>
+		<br>
+		<button type="button" id="btn">Verifier</button>
+		<h1>Resultat du votant</h1>
+		<p id="idc">IDcard</p>
+		<p id="nm">Nom</p>
+		<p id="ag">Age</p>
+		<p id="bur">Bureau</p>
+		<p id="ms">Autorisation......</p>
+	</div>
+</body>
+</html>
+<script>
+	// presentation de notre class
+	class Vote{
+		constructor(idcard,nom,age){
+			this.idcard=idcard;
+			this.nom=nom;
+			this.age=age;
+			this.bureau_vot='cibitoke';
+		}
+	}
+
+	const verifier=(idcard,nom,age)=>{
+		//declaration des elements de notre class
+	const vot=new Vote(idcard,nom,age)
+	//notre structure conditionnel
+	let ms='';
+	if (vot.age>10 && vot.age<17) {
+		ms='pas droit de voter'
+		alert(ms)
+	}
+	else if (vot.age>17) {
+		ms='il (elle) a droit de voter'
+		alert(ms)
+	}
+
+	console.log(`IDcard :${vot.idcard}`)
+	console.log(`Nom :${vot.nom}`)
+	console.log(`Age :${vot.age}`)
+	console.log(`Bureau :${vot.bureau_vot}`)
+	console.log(`Autorisation :${ms}`)
+	document.getElementById('idc').innerHTML='IDcard :'+vot.idcard
+	document.getElementById('nm').innerHTML='Nom :'+vot.nom
+	document.getElementById('ag').innerHTML='Age :'+vot.age
+	document.getElementById('bur').innerHTML='Bureau :'+vot.bureau_vot
+	document.getElementById('ms').innerHTML='Autorisation :'+ms
+
+	}
+
+	const verification=(idcard,nom,age)=>{
+		let id=document.getElementById('idcard').value;
+		let n=document.getElementById('nom').value;
+		let a=document.getElementById('age').value;
+		verifier(id,n,a)
+	}
+	//notre boutton
+	var bt=document.getElementById('btn')
+	bt.addEventListener('click',verification)
+	
+</script>

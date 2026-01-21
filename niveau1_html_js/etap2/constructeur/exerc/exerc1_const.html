@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Proj num 1</title>
+</head>
+<body>
+	<div></div>
+</body>
+</html>
+<script>
+	
+	// le premier projet avec constructeur
+	//on utilise pas les marchandises par defaut
+
+	//ici la question etait de savoir si la quantite est 
+	//superieur a 70, le client aura droit a un remboursement
+	//ou bonnus de 5% sur les Mses achetees
+	//formule: (quant*prix)-(quant*prix)*5/100
+
+	 function Marchandise(nom,produit,quantite,prix,){
+	 	this.nom='nom';
+	 	this.produit=produit;
+	 	this.quantite=quantite;
+	 	this.prix=prix;
+	 	this.total=function(){
+
+			 if (this.quantite>70) {
+			 	 
+			 return ((this.quantite*this.prix)-(this.quantite*this.prix)*5/100)
+			 }else{
+			 	return (this.quantite*this.prix)
+			 }
+	 		
+	 	}
+
+	 }
+	 for (var i=0; i<=2; i++) {
+
+	 const nom=prompt('Entre le nom du client')
+	 const produit=prompt('Entre Produit')
+	 const quantite=prompt('Entre la quantite')
+	 const prix=prompt('Entre le prix')
+	 const cl1=new Marchandise(nom,produit,quantite,prix)
+	 console.log(`nom :${cl1.nom}`)
+	 console.log(`produit :${cl1.produit}`)
+	 console.log(`quantite :${cl1.quantite}`)
+	 console.log(`prix :${cl1.prix}`)
+	 // console.log(`prix total :${cl1.total()}`)
+ 
+	 console.log(`prix total :${cl1.total()}`)
+	 	 
+	 }
+	 
+
+</script>

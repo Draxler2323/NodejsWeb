@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Vaccination </title>
+</head>
+<body>
+	<div>
+		<label for="nom_enf">Nom enf</label><br>
+		<input type="text" name="nom_enf" id="nom_enf">
+		<br>
+		<label for="prenom_enf">Prenom enf</label><br>
+		<input type="text" name="prenom_enf" id="prenom_enf">
+		<br>
+		<label for="age_enf">Age enf</label><br>
+		<input type="text" name="age_enf" id="age_enf">
+		<br>
+		<button type="button" id="btn">Affiche</button>
+		<br>
+		<br>
+		<h1>Information Enfant</h1>
+		<p id="r_nom_enf">Nom enf</p>
+		<p id="r_prenom_enf">Prenom enf</p>
+		<p id="r_age_enf">Age enf</p>
+		<p id="r_msg">Message....</p>
+	</div>
+
+</body>
+</html>
+<script>
+	//notre class pour le vaccin 
+	class Vaccin{
+		constructor(nom_enf,prenom_enf,age_enf){
+			this.nom_enf=nom_enf;
+			this.prenom_enf=prenom_enf;
+			this.age_enf=age_enf;
+		}
+	}
+	//declaration des elements de notre class
+
+	const affiche=(nom_enf,prenom_enf,age_enf)=>{
+		const vac=new Vaccin(nom_enf,prenom_enf,age_enf)
+
+	//structure conditionnelle
+     let msg='';
+	if (vac.age_enf>10 && vac.age_enf<18) {
+		 msg='cadet pas de vaccination compris';
+		alert(msg)
+	}
+	else if (vac.age_enf>6 && vac.age_enf<9) {
+		msg='Mineur pas de vaccination'
+		alert(msg)
+	}
+	else if (vac.age_enf>0 && vac.age_enf<5) {
+		msg='Enfant a vaccine'
+		alert(msg)
+	}
+
+	console.log(`Nom enf :${vac.nom_enf}`)
+	console.log(`Prenom enf :${vac.prenom_enf}`)
+	console.log(`Age enf :${vac.age_enf}`)
+	document.getElementById('r_nom_enf').innerHTML='Son nom :'+vac.nom_enf
+	document.getElementById('r_prenom_enf').innerHTML='Son prenom :'+vac.prenom_enf
+	document.getElementById('r_age_enf').innerHTML='Son age :'+vac.age_enf
+	document.getElementById('r_msg').innerHTML='Message :'+msg
+
+	}
+
+	const affichage=(nom_enf,prenom_enf,age_enf)=>{
+		n=document.getElementById('nom_enf').value;
+		p=document.getElementById('prenom_enf').value;
+		a=document.getElementById('age_enf').value;
+		affiche(n,p,a)
+	}
+
+	//appel de notre boutton
+	let btn1=document.getElementById('btn')
+	btn1.addEventListener('click',affichage)
+	
+
+</script>

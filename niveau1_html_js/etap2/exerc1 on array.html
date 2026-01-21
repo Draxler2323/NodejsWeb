@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Aff array to html</title>
+	<style>
+		#tab {
+			border-collapse: collapse;
+		}
+		#tab th, td{
+			border: solid 1px;
+		}
+	</style>
+</head>
+<body>
+	<div>
+		<p>
+			<form>
+				<table>
+			<tr>
+				<td>
+					<label for="nom">Nom :</label>
+				</td>
+				<td>
+					<input type="text" name="nom" id="nom">
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<label for="prenom">Prenom :</label>
+				</td>
+				<td>
+					<input type="text" name="prenom" id="prenom">
+				</td>
+			</tr>
+			<tr>
+				<td></td>
+				<td>
+					<input type="button" value="Valider" id="btn">
+				</td>
+			</tr>
+		</table>
+			</form>
+			
+		</p>
+		
+	</div>
+	 
+		<p>
+			<table id="tb">
+				<tr>
+				<td>Nom</td>
+			</tr>
+			</table>
+			
+		</p>
+</body>
+</html>
+<script>
+	//affiche les elements d'un tableau(Array)
+	//initialise par les valeurs par defaut
+	//en les affichant dans un tableau html par 
+	//une foction forEach()
+
+	var btn1=document.getElementById('btn')
+	btn1.addEventListener('click', ()=>{
+		const nom1=document.getElementById('nom').value
+
+		const nom=[50,'salumu','exil'];
+		nom.push(nom1)
+		nom.unshift('huijsen')
+		const tble=document.getElementById('tb');
+
+		const noms=(item,index)=>{
+			const tr=document.createElement('tr');
+			const td1=document.createElement('td');
+			const n=document.createTextNode(item);
+
+			td1.appendChild(n);
+			tr.appendChild(td1);
+			tble.appendChild(tr)
+		}
+		nom.forEach(noms)
+	})
+	 
+
+
+
+</script>

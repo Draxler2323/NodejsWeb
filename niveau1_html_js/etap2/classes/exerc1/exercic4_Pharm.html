@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>exerc4 pour pharmacie</title>
+</head>
+<body>
+	<div>
+		<h1>Facture Client 1</h1>
+		<p id="client">Nom</p>
+		<p id="Mse">Produit</p>
+		<p id="qtt">Quantite</p>
+		<p id="px">Prix de vente</p>
+		<p id="pxtt">Prix total</p>
+		<p id="bns">Bonnus</p>
+		<p id="net">Net a payer</p>		
+	</div>
+</body>
+</html>
+<script>
+	class Pharma{
+		constructor(client,Mse,qtt){
+			this.client=client;
+			this.Mse=Mse;
+			this.qtt=qtt;
+			this.px=250;
+			this.bns=0.5;
+
+		}
+		pxtt(){
+			return parseInt(this.qtt*this.px)
+		}
+	}
+	// const calcul=(client,Mse,qtt)=>{
+	const client=prompt('nom client')
+	const Mse=prompt('Ent Mse')
+	const qtt=prompt('Ent qtt')
+	const fac=new Pharma(client,Mse,qtt)
+	let net=0
+	//initialise
+	let pxt=fac.pxtt()
+	let bn=parseInt(pxt*fac.bns)/100
+	//condition
+	if (fac.qtt>500) {
+		alert('bonnus valide')
+		net=parseInt(pxt-bn)
+	}
+	else if (fac.qtt<500) {
+		net=pxt
+		bn=0
+	}
+	console.log(`client :${fac.non}`)
+	console.log(`March :${fac.Mse}`)
+	console.log(`Quant :${fac.qtt}`)
+	console.log(`Prx :${fac.px}`)
+	console.log(`Prx tot :${pxt}`)
+	console.log(`Rev :${bn}`)
+	console.log(`Net :${net}`)
+	document.getElementById('client').innerHTML='Client :'+client
+	document.getElementById('Mse').innerHTML='March :'+Mse
+	document.getElementById('qtt').innerHTML='Quant :'+qtt
+	document.getElementById('px').innerHTML='Prx :'+250
+	document.getElementById('pxtt').innerHTML='Prx tot :'+pxt
+	document.getElementById('bns').innerHTML='Rev :'+bn
+	document.getElementById('net').innerHTML='Net :'+net
+	 
+	// }
+</script>

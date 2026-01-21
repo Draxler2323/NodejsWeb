@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Objet JS</title>
+</head>
+<body>
+	<div>
+		<p>info sur salarie</p>
+		<p id="sal">identification du salarie :</p>
+		<p id="nom">Nom du salarie</p>
+		<p id="prenom">Prenom du salarie</p>
+		<p id="genre">Gender du salarie</p>
+		<p id="fonction">Fonction du salarie</p>
+		<p id="salaire">Salaire du salarie</p>
+		<p id="prime">Prime du salarie</p>
+		<p id="total">Montant tot</p>
+ 		<button id="btn">affiche salarie</button>
+	</div>
+</body>
+</html>
+<script>
+	 const salarie={
+	 	nom:'azed',
+	 	prenom:'salumu',
+	 	genre:'masculin',
+	 	fonction:'directeur',
+	 	salaire:'5000',
+	 	prime:'100',
+	 	total:()=>{
+	 		return (parseInt(salarie.salaire)+parseInt(salarie.prime))
+	 	},
+	 };
+	 //appel objet
+	 
+	 //aff sur bouton
+	 var btn1=document.getElementById('btn');
+	 btn1.addEventListener('click',()=>{
+	 	const nom=salarie.nom;
+	 document.getElementById('nom').innerHTML='Nom :'+nom;
+	 const prenom=salarie.prenom;
+	 document.getElementById('prenom').innerHTML='Prenom :'+prenom;
+	 const genre=salarie.genre;
+	 document.getElementById('genre').innerHTML='Genre :'+genre;
+	 const fonction=salarie.fonction;
+	 document.getElementById('fonction').innerHTML='Fonc :'+fonction;
+	 const salaire=parseInt(salarie.salaire)
+ 	 const prime=parseInt(salarie.prime)
+ 	 var tot=salaire+prime 
+ 	 var tot1=salarie.total()
+	 document.getElementById('prime').innerHTML='Prim :'+prime;
+	 document.getElementById('salaire').innerHTML='Sal :'+salaire;
+	 document.getElementById('total').innerHTML='Tot :'+tot1;
+	 })
+
+
+
+</script>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>dom</title>
+</head>
+<body>
+	<div id="div1">
+		<p id='p1'>RDC</p> 
+	</div>
+
+</body>
+</html>
+<script>
+	//dom : signifie 
+	const paneau=document.getElementById('div1')
+	const para0=document.createElement('p')
+	const para1=document.createElement('p')
+	const para2=document.createElement('p')
+	const node1=document.createTextNode('Burundi')
+	para1.appendChild(node1)
+	const node2=document.createTextNode('Rwanda')
+	para2.appendChild(node2)
+	const btn=document.createElement('button')
+
+	const nodebtn=document.createTextNode('Ajouter')
+	const node0=document.createTextNode('oui ok')
+	btn.appendChild(nodebtn)
+	para0.appendChild(node0)
+	paneau.appendChild(para1)
+	paneau.appendChild(para2)
+	paneau.appendChild(btn)
+	paneau.appendChild(para0)
+
+
+</script>

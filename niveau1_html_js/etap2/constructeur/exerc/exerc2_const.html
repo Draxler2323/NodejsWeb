@@ -1,0 +1,52 @@
+<!DOCTYPE html> 
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>proj num 2</title>
+</head>
+<body>
+
+</body>
+</html>
+<script>
+	// //notre projet num2, c'est pour trouver le prix de vente(PV) des nos marchandises avec le taux d'interet de 40%
+	// //formule : (PV=PA+PA*40/100)
+
+	// function March(qte,PA){
+	// 	this.qte=50000;
+	// 	this.PA=700;
+	// 	this.PV=function(){
+	// 		this.PV=(this.PA+this.PA*50/100)
+	// 		return this.PV
+	// 	}
+	// }
+	// const qte=prompt('Entre le qte') 
+	// const PA=prompt('Entre PA')
+	// const mar=new March(qte,PA)
+	// console.log(`qte :${mar.qte}`)
+	// console.log(`qte PA :${mar.PA}`)
+	// console.log(`PV :${mar.PV()}`)
+
+
+	//exercice num 2 pour le retrait d'argent
+
+	function Retrait(nom,retrait){
+		this.solde=5000000;
+		this.nom=nom;
+		this.retrait=retrait;
+		this.reste=function(){
+			if (this.retrait<this.solde) {
+				return this.solde-this.retrait
+			}
+		}
+	}
+	const nom=prompt('Entre le nom du client')
+	const retrait=prompt('Entre le montant a retire')
+	const ret=new Retrait(nom,retrait)
+	console.log(`nom:${ret.nom}`)
+	console.log(`retrait:${ret.retrait}`)
+
+	console.log(`solde:${ret.reste()}`)
+
+</script>

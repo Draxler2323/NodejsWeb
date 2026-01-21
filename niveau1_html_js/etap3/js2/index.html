@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>js</title>
+</head>
+<body>
+
+</body>
+</html>
+<script>
+	// Getters=afficher=trouver and Setters=modifier
+	class Articles{
+
+		constructor(titre,qte){
+			this.titre=titre;
+			this.qte=qte;
+		}
+		//getter
+		get getTitre(){
+			return this.titre;
+		}
+
+
+		//setter
+		set setTitre(t_nom){
+			this.titre=t_nom;
+		}
+
+		get getQte(){
+			return this.qte;
+		}
+		set setQte(qt){
+			if (qt<200) {
+
+			this.qte=qt+1000
+			}
+			else{
+
+			this.qte=qt+2500
+			}
+		}
+	}
+
+	// let art=new Articles('Cables')
+	// console.log(`${art.getTitre}`)
+	// art.setTitre='Ampoule'
+	// console.log(`${art.getTitre}`)
+	// art.setTitre='interputeur'
+	// console.log(`${art.getTitre}`)
+	let art=new Articles('Cables',0)
+	for (var i = 0; i<3; i++) {
+		var qte=parseInt(prompt('Entrer la qte:'))
+		 if (qte>0 && qte!=null) {
+
+			art.setQte=qte
+			console.log(art.getTitre+' :'+art.getQte)
+		 }else{
+		 	console.log(art.getTitre+' :'+art.getQte)
+		 }
+	}
+
+	//  art.setTitre='Ampoule'
+	//  art.setQte=500
+	// console.log(art.getTitre+' :'+art.getQte)
+</script>

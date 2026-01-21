@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>exercice get and set</title>
+</head>
+<body>
+
+</body>
+</html>
+<script>
+	//exerc num 1 for get and set
+	class Produit{
+		constructor(titre,qte,prix){
+			this.titre=titre;
+			this.qte=qte;
+			this.prix=prix;
+		}
+		//get titre
+		get getTitre(){
+			return this.titre
+		}
+		//set
+		set setTitre(tit){
+			this.titre=tit
+		}
+		//get qte
+		get getQte(){
+			return this.qte
+		}
+		//set 
+		set setQte(qt){
+			this.qte=qt
+		}
+		//get prix
+		get getPrix(){
+			return this.prix
+		}
+		//set 
+		set setPrix(pr){
+			this.prix=pr
+		}
+
+		tot_prix(){
+			return parseInt(parseInt(this.getQte)*parseInt(this.getPrix))
+		}
+	}
+	//instance d'une classe Produit en lui donnant un objet ex. prod
+	let prod=new Produit('pochette',5000)
+	prod.setTitre='Samsoung'
+	prod.setQte=50
+	prod.setPrix=150
+	prod.tot_prix()
+	console.log('Produit :'+prod.getTitre)
+	console.log('qte dem :'+prod.getQte)
+	console.log('prix vent :'+prod.getPrix)
+	console.log('Prix tot :'+prod.tot_prix())
+
+	//...
+	let x = 10;
+       x += 10;
+       console.info(`${x}`)
+
+       x%=2
+       console.info(`${x}`)
+
+
+</script>

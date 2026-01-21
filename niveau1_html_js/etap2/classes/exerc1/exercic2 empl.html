@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>exercice numero 2</title>
+</head>
+<body>
+
+</body>
+</html>
+<script>
+	//exercice numero 2 pour un employee
+
+	class Employe{
+		constructor(nom,fonction,salaire,prime,avance){
+			this.nom=nom;
+			this.fonction=fonction;
+			this.salaire=salaire;
+			this.prime=prime;
+			this.avance=avance;
+		}
+
+		totale(){
+			return parseInt(this.salaire+this.prime)
+		}
+		rest(){
+			return parseInt(this.totale()-this.avance)
+		}
+
+	}
+	//declaration de l'objet Employe=empl
+	const empl=new Employe("Draxler","Informaticien",500000,200000,700000)
+	let reste=0
+	if (empl.avance<empl.totale()) {
+		reste=empl.rest()
+	}
+	else if (empl.avance==empl.totale()) {
+		alert("Votre compte est vide")
+		reste=empl.rest()
+	}
+	console.log(`Nom :${empl.nom}`)
+	console.log(`Fonction :${empl.fonction}`)
+	console.log(`Salaire :${empl.salaire}`)
+	console.log(`Prime :${empl.prime}`)
+	console.log(`Avance :${empl.avance}`)
+	console.log(`Reste :${empl.rest()}`)
+
+	
+
+</script>

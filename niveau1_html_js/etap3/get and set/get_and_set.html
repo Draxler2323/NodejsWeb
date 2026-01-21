@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Getters and setters</title>
+</head>
+<body>
+
+</body>
+</html>
+<script>
+	// Getters=afficher=trouver and Setters=modifier
+	//get and set
+	class Agent{
+		constructor(nom,salaire){
+			this.nom=nom;
+			this.salaire=salaire;
+		}
+		//get nom
+		get getNom(){
+			return this.nom
+		}
+		//set nom
+		set setNom(nm){
+			this.nom=nm
+		}
+		//get sal
+		get getSal(){
+			return this.salaire
+		}
+		//set sal
+		set setSal(sal){
+			this.salaire=sal
+		}
+	}
+	let ag=new Agent('azed',10000)
+	console.log('Son nom :'+ag.getNom+', son salaire:'+ag.getSal)
+</script>

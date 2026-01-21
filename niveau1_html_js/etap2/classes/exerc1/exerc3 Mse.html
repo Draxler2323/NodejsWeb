@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>exercice 3 pour Mse</title>
+</head>
+<body>
+	<!-- <div>
+		<h1>Facture Client 2</h1>
+		<p id="nom">Nom</p>
+		<p id="produit">Produit</p>
+		<p id="quantite">Quantite</p>
+		<p id="prix">Prix de vente</p>
+		<p id="prixtot">Prix total</p>
+		<p id="bonnus">Bonnus</p>
+		<p id="net">Net a payer</p>		
+	</div> -->
+	<div>
+		<form>
+			<label for="nom">Nom client</label></br>
+			<input type="text" name="nom" id="nom">
+			</br>
+			<label for="produit">Produit comandes</label></br>
+			<input type="text" name="produit" id="produit">
+			</br>
+			<label for="quantite">Quantite</label></br>
+			<input type="text" name="quantite" id="quantite">
+			</br>
+			<button type="button" id="btn1">Calculer</button>
+<div>
+		<h1>Facture Client 2</h1>
+		<p id="nom2">Nom</p>
+		<p id="produit2">Produit</p>
+		<p id="quantite2">Quantite</p>
+		<p id="prix">Prix de vente</p>
+		<p id="prixtot">Prix total</p>
+		<p id="bonnus">Bonnus</p>
+		<p id="net">Net a payer</p>		
+	</div> 
+		</form>
+	</div>
+</body>
+</html>
+<script>
+	class Marchandise{
+		constructor(nom,produit,quantite){
+			this.nom=nom;
+			this.produit=produit;
+			this.quantite=quantite;
+			this.prix=350;
+			this.bonnus=1;
+			 
+		}
+		prixtot(){
+			return parseInt(this.quantite*this.prix)
+		}
+		
+		
+	}
+
+
+const calcul=(nom,produit,quantite)=>{
+			
+		
+	 const clt=new Marchandise(nom,produit,quantite)
+	//initialiser 
+	 let net=0
+	 // calcul  prix*quantite
+	 let prix_tot=clt.prixtot()
+	 let bonus=parseInt(prix_tot*clt.bonnus)/100
+
+		if (clt.quantite>250) {
+		alert('Bonnus Valide')
+		net=parseInt(prix_tot-bonus)
+		}
+		else if (clt.quantite<250) {
+		 net=prix_tot
+		 bonus=0
+		}
+	console.log(`-----------------------`)
+	console.log(`Nom client :${clt.nom}`)
+	console.log(`Produit :${clt.produit}`)
+	console.log(`Quantite :${clt.quantite}`)
+	console.log(`Prix :${clt.prix}`)
+	console.log(`-----------------------`)
+	console.log(`Prix total :${prix_tot}`)
+	console.log(`-----------------------`)
+	console.log(`Bonnus de 2%:${bonus}`)
+	console.log(`-----------------------`)
+	console.log(`Net a payer:${net}`)
+	console.log(`-----------------------`)
+	document.getElementById('nom2').innerHTML='Nom client :'+clt.nom
+	document.getElementById('produit2').innerHTML='Produit commendes :'+clt.produit
+	document.getElementById('quantite2').innerHTML='quantite Mse :'+clt.quantite
+	document.getElementById('prix').innerHTML='Prix :'+clt.prix;
+	document.getElementById('prixtot').innerHTML='Prix total :'+prix_tot 
+	document.getElementById('bonnus').innerHTML='Bonnus client :'+bonus 
+	document.getElementById('net').innerHTML='Net a payer :'+net
+
+	 
+	 
+}
+
+
+// for (var i =0 ; i<2; i++) {
+// 	 let nom=prompt("Entrer un nom")
+// 	 let produit=prompt("Entrer un produit")
+// 	 let quantite=prompt("Entrer une quantite")
+// 	 calcul(nom,produit,quantite)
+// }
+
+//event click
+const calculating=()=>{
+
+	//nom du client
+	let nom_client=document.getElementById("nom").value;
+	let nom_produit=document.getElementById("produit").value;
+	let qte=parseInt(document.getElementById("quantite").value);
+	// let prix=document.getElementById("prix").value;
+	calcul(nom_client,nom_produit,qte)
+
+}
+//appel button
+	let btn1=document.getElementById('btn1')
+	btn1.addEventListener('click',calculating)
+
+</script>

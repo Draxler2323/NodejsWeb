@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Gestion des stocks</title>
+</head>
+<body>
+	<div>
+		<label for="Nom_client">Nom client</label><br>
+		<input type="text" name="Nom_client" id="Nom_client">
+		<br>
+		<label for="produit">Produit</label><br>
+		<input type="text" name="produit" id="produit">
+		<br>
+		<label for="qte_demand">Qte_demande</label><br>
+		<input type="text" name="qte_demand" id="qte_demand">
+		<br>
+		<button type="button" id="bt">Resultat</button>
+	</div>
+	<div>
+		<h1>Facture Marchandise</h1>
+		<p id="nmcl">Nom_cl</p>
+		<p id="prod">Produit</p>
+		<p id="prix">Prix</p>
+		<p id="qtestk">Qte Stock</p>
+		<p id="prv">Prix_v</p>
+		<p id="qtedem">Qte dem</p>
+		<p id="qteres">Qte rest</p>
+		<p id="bns">Bonnus</p>
+		<p id="montp">Mont paye</p>
+	</div>
+</body>
+</html>
+<script>
+	//voici notre class
+	class Marchandise{
+		constructor(ncl,produit,qte_dem,qte_rest){
+			this.ncl=ncl;
+			this.produit=produit;
+			this.prix=20000;
+			this.qte_stock=1000;
+			this.prix_v=28000;
+			this.qte_dem=qte_dem;
+			this.qte_rest=qte_rest;
+			this.bonnus=5;
+		}
+		totale(){
+			return parseInt(parseInt(this.qte_dem)*parseInt(this.prix_v))
+		}
+		qteres(){
+			return parseInt(this.qte_stock-this.qte_dem)
+		}
+	}
+	const calcul=(ncl,produit,qte_dem,qte_rest)=>{
+		// appel des objets de notre class
+
+	const mse=new Marchandise(ncl,produit,qte_dem,qte_rest)
+	//
+	let mont_paye=0
+	let bon=0
+	let tot=mse.totale()
+	if (mse.qte_dem>300 && mse.qte_dem<mse.qte_stock) {
+		alert('vous avez gagne un bonnus')
+		bon=parseInt(mse.qte_dem*mse.bonnus)/100
+		mont_paye=tot-bon
+	}
+	else {
+		mont_paye=tot
+		bon=0
+	}
+
+	document.getElementById('nmcl').innerHTML='Nom_client :'+mse.ncl
+	document.getElementById('prod').innerHTML='Produit :'+mse.produit
+	document.getElementById('prix').innerHTML='Prix :'+mse.prix
+	document.getElementById('qtestk').innerHTML='Qte stk :'+mse.qte_stock
+	document.getElementById('prv').innerHTML='prix_v :'+mse.prix_v
+	document.getElementById('qtedem').innerHTML='qte_dem :'+mse.qte_dem
+	document.getElementById('qteres').innerHTML='qte_rest :'+mse.qteres()
+	document.getElementById('bns').innerHTML='Bonnus :'+bon
+	document.getElementById('montp').innerHTML='mont_paye :'+mont_paye
+
+	}
+	const calculating=()=>{
+		let nc=document.getElementById('Nom_client').value;
+		let pr=document.getElementById('produit').value;
+		let qtd=document.getElementById('qte_demand').value;
+		calcul(nc,pr,qtd)
+	}
+	let btn=document.getElementById('bt')
+	btn.addEventListener('click',calculating)
+	
+</script>

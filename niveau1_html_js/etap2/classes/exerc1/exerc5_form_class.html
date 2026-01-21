@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>form et class</title>
+</head>
+<body>
+	<div>
+		<label for="id">ID</label><br>
+		<input type="text" name="id" id="id">
+		<br>
+		<label for="nom">Nom</label><br>
+		<input type="text" name="nom" id="nom">
+		<br>
+		<label for="fac">Faculte</label><br>
+		<select name="fac" id="fac">
+			<option value="">Select</option>
+			<option value="ggt">GGT</option>
+			<option value="ig">IG</option>
+			<option value="rs">RS</option>
+		</select>
+		<br>
+		<label for="paie">Paie</label><br>
+		<input type="text" name="paie" id="paie">
+		<br>
+		<button type="button" id="btn" name="alculer">Calculer</button>
+
+	</div>
+	<div>
+		<h1>Resultats Etudiant</h1>
+		<p id="r_id">ID</p>
+		<p id="r_nom">NOM</p>
+		<p id="r_fac">FACULT</p>
+		<p id="r_paie">PAIE</p>
+		<p id="r_totnet">TOTNET</p>
+		<p id="r_rest">REST</p>
+	</div>
+
+</body>
+</html>
+<script>
+	// class
+	class Etudiant{
+		constructor(id,nom,fac,paie){
+			this.id=id;
+			this.nom=nom;
+			this.fac=fac;
+			this.frais=350000;
+			this.frais_insc=20000;
+			this.paie=paie;
+		}
+		total(){
+			return parseInt(parseInt(this.frais_insc)+parseInt(this.paie))
+		}
+
+	}
+
+	const calcul=(id,nom,fac,paie)=>{
+
+	//appel des elements de notre class
+	const et=new Etudiant(id,nom,fac,paie)
+	//
+	let totnet=0
+	// appel de notre total
+	let tot1=et.total()
+	//calcul rest
+
+	let rest=0
+	//notre structure conditionnel
+	if (tot1>100000 && tot1<=350000) {
+		alert('Inscription validee')
+		totnet=et.total()
+		rest=parseInt(et.frais-totnet)
+	}
+	else  {
+		alert('payez la moitie pour valider votre inscription')
+		 totnet=et.total()
+		 rest=et.frais
+	}
+	// 	console.log(`ID :${et.id}`)
+	// console.log(`Nom :${et.nom}`)
+	// console.log(`Fac :${et.fac}`)
+	// console.log(`Frais :${et.frais}`)
+	// console.log(`Frais_insc :${et.frais_insc}`) 
+	// console.log(`Paie :${et.paie}`)
+	// console.log(`Totnet :${totnet}`)
+	// console.log(`Rest :${rest}`)
+
+	document.getElementById('r_id').innerHTML='ID :'+et.id
+	document.getElementById('r_nom').innerHTML='Nom :'+et.nom
+	document.getElementById('r_fac').innerHTML='Fac :'+et.fac
+	document.getElementById('r_paie').innerHTML='Paie :'+et.paie
+	document.getElementById('r_totnet').innerHTML='Totnet :'+totnet
+	document.getElementById('r_rest').innerHTML='Reste :'+rest
+	}
+
+const calculating=()=>{
+	let e_id=document.getElementById('id').value;
+	let e_nm=document.getElementById('nom').value;
+	let e_fac=document.getElementById('fac').value;
+	let e_p=document.getElementById('paie').value;
+	calcul(e_id,e_nm,e_fac,e_p)
+}
+
+//appel de notre boutton
+let btn1=document.getElementById('btn')
+btn1.addEventListener('click',calculating)
+	
+</script>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Form prof</title>
+</head>
+<body>
+	<div>
+	<form>
+		<h1>HOPITAL HOPE</h1>
+
+		<label for="patient_id">Patient ID</label><br>
+		<input type="text" name="patient_id" id="patient_id">
+		<br>
+		<label for="nom">Nom complet</label><br>
+		<input type="text" name="nom" id="nom">
+		<br>
+		<label for="sexe">Sexe</label><br>
+		<select name="sexe" id="sexe">
+			<option value="masculin">Masculin</option>
+			<option value="feminin">Feminin</option>
+		</select>
+		<br>
+		<label for="tel">Telephone</label><br>
+		<input type="text" name="tel" id="tel">
+		<br>
+		<label for="consult">Consultation</label><br>
+		<select name="consult" id="consult" onchange="ch(this)">
+			<option value="">Selectionnez</option>
+			<option value="general">Gen</option>
+			<option value="pediatre">Pediatre</option>
+			<option value="churgien">Chergien</option>
+		</select>
+		<br>
+		<label for="Mont_consult">Montant consult</label><br>
+		<input type="text" name="Mont_consult" id="Mont_consult">
+		<br>
+		<label for="Mont_exam">Montant exam</label><br>
+		<input type="text" name="Mont_exam" id="Mont_exam">
+		<br>
+		<button type="button" id="btn">Calculer</button>
+		
+	</form>
+	</div>
+	<div>
+		<h1>Rapport</h1>
+		<p id="r_patient_id">Patient ID</p>
+		<p id="r_nom">Nom complet</p>
+		<p id="r_sexe">Sexe</p>
+		<p id="r_tel">Telephone</p>
+		<p id="r_consul">Consultation</p>
+		<p id="r_mont_cons">Montant const</p>
+		<p id="r_mont_ex">Montant exam</p>
+		<p id="r_reduct">Reduction</p>
+		<p id="r_mont_tot">Total a paye</p>
+		 		
+	</div> 
+
+
+</body>
+</html>
+<script>
+	// classe pour l'hopital
+var consult=['general', 'pediatre', 'churgien']
+    console.log(consult)
+	class Hopital{
+		constructor(patient_id,nom,sexe,tel,consult,mont_consult,mont_exam){
+			this.patient_id=patient_id;
+			this.nom=nom;
+			this.sexe=sexe;
+			this.tel=tel;
+			this.consult=consult;
+			this.mont_exam=mont_exam;
+			this.mont_consult=mont_consult;
+			this.reduc=5;
+		}
+		monttot(){
+			return parseInt(this.mont_consult+this.mont_exam)
+		}
+	}
+let mt=document.getElementById('Mont_consult')
+	const calcul=(patient_id,nom,sexe,tel,consult,mont_consult,mont_exam)=>{
+		const pat=new Hopital(patient_id,nom,sexe,tel,consult,mont_consult,mont_exam)
+		//console.log(`${pat.patient_id}`)
+	//
+	let mont_tot=0
+	//
+	let red=0
+	//
+	let mtot=pat.monttot()
+	
+	if (mtot>15000) {
+		alert('il ya reduction')
+		red=parseInt(mtot*pat.reduc)/100
+		mont_tot=parseInt(mtot-red)
+	}
+	else if (mtot<15000) {
+		 red=parseInt(0)
+		mont_tot=mtot-red
+		 
+	}
+	
+	console.log(`pat ID :${pat.patient_id}`)
+	console.log(`nom :${pat.nom}`)
+	console.log(`sexe :${pat.sexe}`)
+	console.log(`tele :${pat.tel}`)
+	console.log(`Cons :${pat.consult}`)
+	console.log(`mt cons :${pat.mont_consult}`)
+	console.log(`mt ex :${pat.mont_exam}`)
+	// console.log(`Monttot :${mtot}`)
+	console.log(`Reduction :${red}`)
+	console.log(`Mottot :${mont_tot}`)
+	document.getElementById('r_patient_id').innerHTML='Patient ID :'+pat.patient_id
+	document.getElementById('r_nom').innerHTML='Nom_compl:'+pat.nom
+	document.getElementById('r_sexe').innerHTML='Sexe :'+pat.sexe
+	document.getElementById('r_tel').innerHTML='Num_tel :'+pat.tel
+	document.getElementById('r_consul').innerHTML='Consultation :'+pat.consult
+	document.getElementById('r_mont_cons').innerHTML='Mont cons'+ pat.mont_consult
+	document.getElementById('r_mont_ex').innerHTML='Mont ex :'+pat.mont_exam
+	document.getElementById('r_reduct').innerHTML='Redu :'+red
+	document.getElementById('r_mont_tot').innerHTML='Tot paye :'+mont_tot
+
+	}
+
+ 
+	const calculating=()=>{
+		let pat_id=document.getElementById('patient_id').value;
+		let nm=document.getElementById('nom').value;
+		let sex=document.getElementById('sexe').value;
+		let tl=document.getElementById('tel').value;
+		let cons=document.getElementById('consult').value;
+		let motex=document.getElementById('Mont_exam').value; 
+		let mtc=document.getElementById('Mont_consult').value;
+		calcul(pat_id,nm,sex,tl,cons,mtc,motex)
+	}
+	//appel boutton 
+	let btn1=document.getElementById('btn')
+	btn1.addEventListener('click',calculating)
+
+	//onchange : select grade 
+
+	var ch=(e)=>{
+		// alert(e.value)
+		if (e.value=='general') {
+			const montant=7000
+			// alert(e.value)
+			document.getElementById('Mont_consult').value=montant
+		}
+		// else if (event.value=='pediatre') {
+		// 	const montant=7000
+		// 	document.getElementById('Mont_consult').innerHTML=5000
+		// }
+		// else if (event.value=='churgien') {
+		// 	const montant=7000
+		// 	document.getElementById('Mont_consult').innerHTML=10000
+		// }
+	}
+	
+</script>

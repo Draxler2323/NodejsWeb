@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>class 2</title>
+</head>
+<body>
+	<div>
+		<p id="nm">Nom :</p>
+		<p id="sal">Salaire :</p>
+		<p id="det">Dette :</p>
+		<p id="rest">Reste :</p>
+	</div>
+</body>
+</html>
+<script>
+	//exercice pour class 2
+
+	class Agent{
+		constructor(nom,salaire,dette){
+			this.nom=nom;
+			this.salaire=salaire;
+			this.dette=dette;
+		}
+		ret(){
+			return parseInt(this.salaire-this.dette)
+		}
+	}
+	const aget=new Agent('ABC',5000,300)
+	 
+	document.getElementById('nm').innerHTML="Nom :"+aget.nom 
+	document.getElementById('rest').innerHTML="Reste :"+aget.ret() 
+	document.getElementById('det').innerHTML="Dette :"+aget.dette
+
+	document.getElementById('sal').innerHTML="Salaire :"+aget.salaire
+	
+	console.log("Nom:"+aget.ret())
+	console.log('dette :'+300)
+</script>

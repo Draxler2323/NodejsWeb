@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>classe</title>
+</head>
+<body>
+
+</body>
+</html>
+<script>
+	 class Personne{
+	 	constructor(nom,salaire,prime){
+	 		this.nom=nom;
+	 	    this.salaire=salaire;
+	 	    this.prime=prime;
+	 	}
+	 	 
+	 	aff(){
+	 		return this.nom+", salaire="+parseInt(this.salaire+this.prime)
+	 	}
+
+	 }
+	 const person=new Personne("Nathan",3900,500)
+	 console.log("Nom:"+person.aff())
+</script>

@@ -1,0 +1,96 @@
+<html>
+    <head>
+        <title>form-js</title>
+    </head>
+    <body>
+        <div>
+            <table>
+                <tr>
+                    <td>
+                        <label for="nom">Nom :</label>
+                    </td>
+                    <td>
+                        <input type="text" name="nom" id="nom">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="prenom">Prenom :</label>
+                    </td>
+                    <td>
+                        <input type="text" name="prenom" id="prenom">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="grade">Grade</label>
+                    </td>
+                    <td>
+                        <select name="grade" id="grade">
+                            <option value="Ir">Ingenieur</option>
+                            <option value="Dr">Docteur</option>
+                            <option value="Po">Professeur</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="salaire">Salaire</label>
+                    </td>
+                    <td>
+                        <input type="text" name="salaire" id="salaire">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="prime">Prime</label>
+                    </td>
+                    <td>
+                        <input type="text" name="prime" id="prime">
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <input type="button" value="soumettre" id="btn" onclick="affiche()">
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div>
+            <h1>Informations</h1>
+            <p id="r_nom">Nom</p>
+            <p id="r_prenom">Prenom</p>
+            <p id="r_grade">Grade</p>
+            <p id="r_salaire">Salaire</p>
+            <p id="r_prime">Prime</p>
+            <p id="r_total">TOTAL</p>
+        </div>
+    </body>
+</html>
+<script>
+    //evenement de clic 
+    //fonction flechee
+    const affiche=()=>{
+        var nm=document.getElementById('nom').value
+        document.getElementById('r_nom').innerHTML='Nom :'+nm
+        var pre=document.getElementById('prenom').value
+        document.getElementById('r_prenom').innerHTML='Prenom :'+pre
+        var grd=document.getElementById('grade').value
+        document.getElementById('r_grade').innerHTML='Grade :'+grd
+        var sal=document.getElementById('salaire').value
+        document.getElementById('r_salaire').innerHTML='Salaire :'+sal
+        var pri=document.getElementById('prime').value
+        document.getElementById('r_prime').innerHTML='Prime :'+pri
+        //total 
+        const montant=50
+        var tot=calcul(sal,pri)+montant
+        document.getElementById('r_total').innerHTML='TOTAL :'+tot
+    }
+    function calcul(sal,pri){
+        var tot=parseInt(sal)+parseInt(pri)
+        return tot
+    }
+   
+
+</script>

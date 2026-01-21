@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>js2</title>
+</head>
+<body>
+
+</body>
+</html>
+<script>
+	//heritage=c'est associe ou relie les class entre elles.
+	class Articles{
+		constructor(titre){
+			this.titre=titre;
+
+		}
+		get getTitre()
+		{
+			return this.titre;
+		}
+
+	}
+
+	class Commandes extends Articles{
+		constructor(titre,qte){
+			super(titre)
+			this.qte=qte
+		}
+		print(){
+			return this.getTitre;
+		}
+		get getQte(){
+			return this.qte
+		}
+	}
+	let comm=new Commandes('Cables',500)
+	console.log('Article:'+comm.print()+'et Qte='+comm.getQte)
+</script>
